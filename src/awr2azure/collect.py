@@ -39,7 +39,53 @@ def _one(cur, sql: str, default=None):
         return default
 
 
-def collect(conn, awr_days: int | None = None) -> Profile:
+DELTA_STATS = {
+    "physical read total IO requests": "read_iops",
+    "physical write total IO requests": "write_iops",
+    "physical read total bytes": "read_mbps",
+    "physical write total bytes": "write_mbps",
+}
+
+
+def _counters(cur) -> dict[str, float]:
+    out: dict[str, float] = {}
+    cur.execute("SELECT stat_name, value FROM v$sys_time_model WHERE stat_name IN ('DB CPU', 'DB time')")
+    for n, v in cur:
+        out[n] = float(v)
+    names = ", ".join(f"'{n}'" for n in DELTA_STATS)
+    cur.execute(f"SELECT name, value FROM v$sysstat WHERE name IN ({names})")
+    for n, v in cur:
+        out[n] = float(v)
+    return out
+
+
+def _delta_sample(cur, p: Profile, seconds: int) -> None:
+    """No metric history (fresh instance, or a PDB without it): measure the counters twice."""
+    import time
+
+    try:
+        a = _counters(cur)
+        t0 = time.monotonic()
+        time.sleep(seconds)
+        b = _counters(cur)
+        dt = time.monotonic() - t0
+    except Exception as e:  # noqa: BLE001
+        p.notes.append(f"delta sampling failed: {e}")
+        return
+    if "DB CPU" in a and "DB CPU" in b:
+        p.db_cpu_cores = round((b["DB CPU"] - a["DB CPU"]) / 1e6 / dt, 4)  # microseconds -> cores
+    if "DB time" in a and "DB time" in b:
+        p.db_time_per_sec = round((b["DB time"] - a["DB time"]) / 1e6 / dt, 4)
+    for stat, attr in DELTA_STATS.items():
+        if stat in a and stat in b:
+            v = (b[stat] - a[stat]) / dt
+            setattr(p, attr, round(v / 1_000_000 if attr.endswith("mbps") else v, 4))
+    p.db_cpu_is_average = True
+    p.notes.append(f"no metric history found; averaged V$SYS_TIME_MODEL / V$SYSSTAT over a {seconds}-second sample "
+                   "(treated as an average, so the peak factor applies)")
+
+
+def collect(conn, awr_days: int | None = None, sample_seconds: int = 30) -> Profile:
     cur = conn.cursor()
     p = Profile(source="awr-history" if awr_days else "live-v$")
     p.db_version = _one(cur, "SELECT version_full FROM v$instance") or _one(cur, "SELECT version FROM v$instance")
@@ -57,12 +103,16 @@ def collect(conn, awr_days: int | None = None) -> Profile:
                f"WHERE metric_name IN ({names}) AND begin_time > SYSDATE - {int(awr_days)}")
         p.notes.append(f"peaks are the max hourly value over {awr_days} days of AWR history (needs Diagnostics Pack)")
     else:
+        # Per-minute samples. In a 23ai PDB the rows sit in V$CON_SYSMETRIC_HISTORY under a different
+        # group_id than in a non-CDB, so match on the ~60 s interval instead of the group.
         sql = None
         for view in ("v$sysmetric_history", "v$con_sysmetric_history"):
-            probe = _one(cur, f"SELECT COUNT(*) FROM {view} WHERE group_id = 2", 0)
+            probe = _one(cur, f"SELECT COUNT(*) FROM {view} WHERE intsize_csec BETWEEN 5000 AND 7000 "
+                              f"AND metric_name = 'CPU Usage Per Sec'", 0)
             if probe:
-                sql = f"SELECT metric_name, value FROM {view} WHERE group_id = 2 AND metric_name IN ({names})"
-                p.notes.append(f"peaks are the 95th percentile of per-minute samples in {view} (about the last hour)")
+                sql = (f"SELECT metric_name, value FROM {view} WHERE intsize_csec BETWEEN 5000 AND 7000 "
+                       f"AND metric_name IN ({names})")
+                p.notes.append(f"peaks are the 95th percentile of {probe} per-minute samples in {view}")
                 break
     samples: dict[str, list[float]] = {}
     if sql:
@@ -76,8 +126,11 @@ def collect(conn, awr_days: int | None = None) -> Profile:
         vals = samples.get(name)
         if vals:
             setattr(p, attr, round((max(vals) if awr_days else _p95(vals)) * scale, 4))
-        else:
-            p.notes.append(f"no samples for '{name}'")
+    if p.db_cpu_cores is None and not awr_days and sample_seconds:
+        _delta_sample(cur, p, sample_seconds)
+    for name, (attr, _) in METRICS.items():
+        if getattr(p, attr) is None:
+            p.notes.append(f"no value for '{name}'")
     if not awr_days:
         p.notes.append("one hour is a short window: collect during your busiest hour, or use --awr-days if licensed")
     return p

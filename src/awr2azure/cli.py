@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     co = sub.add_parser("collect", help="live Oracle (python-oracledb thin) -> profile.json")
     co.add_argument("--oracle-dsn", required=True, help="user/password@host:port/service")
     co.add_argument("--awr-days", type=int, help="use DBA_HIST (needs Diagnostics Pack license)")
+    co.add_argument("--sample-seconds", type=int, default=30, help="fallback sample length if no metric history")
     co.add_argument("-o", "--out", default="profile.json")
 
     sz = sub.add_parser("size", help="profile.json (or an AWR report) -> recommendation")
@@ -50,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
         with oracledb.connect(user=user, password=pwd, dsn=dsn) as conn:
             from .collect import collect
 
-            p = collect(conn, args.awr_days)
+            p = collect(conn, args.awr_days, args.sample_seconds)
         Path(args.out).write_text(p.to_json())
         print(p.to_json())
         return 0
