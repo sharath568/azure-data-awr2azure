@@ -1,0 +1,338 @@
+{
+ "region": "eastus",
+ "currency": "USD",
+ "retrieved": "2026-12-18",
+ "sources": {
+  "specs": "https://learn.microsoft.com/azure/postgresql/compute-storage/concepts-compute",
+  "prices": "https://prices.azure.com/api/retail/prices",
+  "storage": "https://learn.microsoft.com/azure/postgresql/compute-storage/concepts-storage-premium-ssd"
+ },
+ "hours_per_month": 730,
+ "storage_usd_per_gib_month": 0.115,
+ "skus": [
+  {
+   "name": "B1ms",
+   "tier": "Burstable",
+   "vcores": 1,
+   "memory_gib": 2,
+   "max_iops_premium_ssd": 640,
+   "max_mbps_premium_ssd": 10,
+   "usd_per_hour": 0.017,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "B2s",
+   "tier": "Burstable",
+   "vcores": 2,
+   "memory_gib": 4,
+   "max_iops_premium_ssd": 1280,
+   "max_mbps_premium_ssd": 15,
+   "usd_per_hour": 0.068,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "B2ms",
+   "tier": "Burstable",
+   "vcores": 2,
+   "memory_gib": 8,
+   "max_iops_premium_ssd": 1920,
+   "max_mbps_premium_ssd": 22.5,
+   "usd_per_hour": 0.136,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "B4ms",
+   "tier": "Burstable",
+   "vcores": 4,
+   "memory_gib": 16,
+   "max_iops_premium_ssd": 2880,
+   "max_mbps_premium_ssd": 35,
+   "usd_per_hour": 0.272,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "B8ms",
+   "tier": "Burstable",
+   "vcores": 8,
+   "memory_gib": 32,
+   "max_iops_premium_ssd": 4320,
+   "max_mbps_premium_ssd": 50,
+   "usd_per_hour": 0.544,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "B12ms",
+   "tier": "Burstable",
+   "vcores": 12,
+   "memory_gib": 48,
+   "max_iops_premium_ssd": 4320,
+   "max_mbps_premium_ssd": 50,
+   "usd_per_hour": 0.816,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "B16ms",
+   "tier": "Burstable",
+   "vcores": 16,
+   "memory_gib": 64,
+   "max_iops_premium_ssd": 4320,
+   "max_mbps_premium_ssd": 50,
+   "usd_per_hour": 1.088,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "B20ms",
+   "tier": "Burstable",
+   "vcores": 20,
+   "memory_gib": 80,
+   "max_iops_premium_ssd": 4320,
+   "max_mbps_premium_ssd": 50,
+   "usd_per_hour": 1.36,
+   "max_iops_ssd_v2": null
+  },
+  {
+   "name": "D2ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 2,
+   "memory_gib": 8,
+   "max_iops_premium_ssd": 3750,
+   "max_mbps_premium_ssd": 85,
+   "usd_per_hour": 0.178,
+   "max_iops_ssd_v2": 3750
+  },
+  {
+   "name": "D4ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 4,
+   "memory_gib": 16,
+   "max_iops_premium_ssd": 6400,
+   "max_mbps_premium_ssd": 145,
+   "usd_per_hour": 0.356,
+   "max_iops_ssd_v2": 6400
+  },
+  {
+   "name": "D8ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 8,
+   "memory_gib": 32,
+   "max_iops_premium_ssd": 12800,
+   "max_mbps_premium_ssd": 290,
+   "usd_per_hour": 0.712,
+   "max_iops_ssd_v2": 12800
+  },
+  {
+   "name": "D16ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 16,
+   "memory_gib": 64,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 600,
+   "usd_per_hour": 1.424,
+   "max_iops_ssd_v2": 25600
+  },
+  {
+   "name": "D32ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 32,
+   "memory_gib": 128,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 865,
+   "usd_per_hour": 2.848,
+   "max_iops_ssd_v2": 51200
+  },
+  {
+   "name": "D48ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 48,
+   "memory_gib": 192,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 900,
+   "usd_per_hour": 4.272,
+   "max_iops_ssd_v2": 76800
+  },
+  {
+   "name": "D64ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 64,
+   "memory_gib": 256,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 900,
+   "usd_per_hour": 5.696,
+   "max_iops_ssd_v2": 80000
+  },
+  {
+   "name": "D96ds_v5",
+   "tier": "GeneralPurpose",
+   "vcores": 96,
+   "memory_gib": 384,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 900,
+   "usd_per_hour": 8.544,
+   "max_iops_ssd_v2": 80000
+  },
+  {
+   "name": "E2ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 2,
+   "memory_gib": 16,
+   "max_iops_premium_ssd": 3750,
+   "max_mbps_premium_ssd": 85,
+   "usd_per_hour": 0.25,
+   "max_iops_ssd_v2": 3750
+  },
+  {
+   "name": "E4ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 4,
+   "memory_gib": 32,
+   "max_iops_premium_ssd": 6400,
+   "max_mbps_premium_ssd": 145,
+   "usd_per_hour": 0.5,
+   "max_iops_ssd_v2": 6400
+  },
+  {
+   "name": "E8ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 8,
+   "memory_gib": 64,
+   "max_iops_premium_ssd": 12800,
+   "max_mbps_premium_ssd": 290,
+   "usd_per_hour": 1.0,
+   "max_iops_ssd_v2": 12800
+  },
+  {
+   "name": "E16ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 16,
+   "memory_gib": 128,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 600,
+   "usd_per_hour": 2.0,
+   "max_iops_ssd_v2": 25600
+  },
+  {
+   "name": "E20ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 20,
+   "memory_gib": 160,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 750,
+   "usd_per_hour": 2.5,
+   "max_iops_ssd_v2": 32000
+  },
+  {
+   "name": "E32ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 32,
+   "memory_gib": 256,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 865,
+   "usd_per_hour": 4.0,
+   "max_iops_ssd_v2": 51200
+  },
+  {
+   "name": "E48ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 48,
+   "memory_gib": 384,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 900,
+   "usd_per_hour": 6.0,
+   "max_iops_ssd_v2": 76800
+  },
+  {
+   "name": "E64ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 64,
+   "memory_gib": 512,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 900,
+   "usd_per_hour": 8.0,
+   "max_iops_ssd_v2": 80000
+  },
+  {
+   "name": "E96ds_v5",
+   "tier": "MemoryOptimized",
+   "vcores": 96,
+   "memory_gib": 672,
+   "max_iops_premium_ssd": 20000,
+   "max_mbps_premium_ssd": 900,
+   "usd_per_hour": 12.0,
+   "max_iops_ssd_v2": 80000
+  }
+ ],
+ "premium_ssd_tiers": [
+  [
+   32,
+   120
+  ],
+  [
+   64,
+   240
+  ],
+  [
+   128,
+   500
+  ],
+  [
+   256,
+   1100
+  ],
+  [
+   512,
+   2300
+  ],
+  [
+   1024,
+   5000
+  ],
+  [
+   2048,
+   7500
+  ],
+  [
+   4096,
+   7500
+  ],
+  [
+   8192,
+   16000
+  ],
+  [
+   16384,
+   18000
+  ],
+  [
+   32767,
+   20000
+  ]
+ ],
+ "premium_ssd_v2": {
+  "usd_per_gib_month": 0.115,
+  "usd_per_iops_month": 0.02,
+  "usd_per_mbps_month": 0.08,
+  "free_iops": [
+   [
+    399,
+    3000
+   ],
+   [
+    65536,
+    12000
+   ]
+  ],
+  "free_mbps": [
+   [
+    399,
+    125
+   ],
+   [
+    65536,
+    500
+   ]
+  ],
+  "iops_per_gib": 500,
+  "max_iops": 80000,
+  "source": "https://learn.microsoft.com/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2"
+ }
+}

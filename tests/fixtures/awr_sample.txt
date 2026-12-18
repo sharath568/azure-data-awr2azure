@@ -1,0 +1,22 @@
+WORKLOAD REPOSITORY report for
+
+HAND-WRITTEN TEST FIXTURE in AWR text-report layout. Numbers are invented; not from a real database.
+
+DB Name         DB Id    Instance     Inst Num Startup Time    Release     RAC
+------------ ----------- ------------ -------- --------------- ----------- ---
+ORCL          1234567890 orcl                1 01-Dec-26 08:00 19.0.0.0.0  NO
+
+Load Profile                    Per Second   Per Transaction  Per Exec  Per Call
+~~~~~~~~~~~~~~~            ---------------   --------------- --------- ---------
+             DB Time(s):               9.8               0.1      0.00      0.01
+              DB CPU(s):               6.2               0.1      0.00      0.01
+      Read IO requests:            8,412.5             101.2
+     Write IO requests:            1,903.1              22.9
+          Read IO (MB):              131.4               1.6
+         Write IO (MB):               28.7               0.3
+
+Memory Statistics
+~~~~~~~~~~~~~~~~~                       Begin          End
+                  Host Mem (MB):    131,072.0    131,072.0
+                   SGA use (MB):     40,960.0     40,960.0
+                   PGA use (MB):      9,216.0     10,240.0

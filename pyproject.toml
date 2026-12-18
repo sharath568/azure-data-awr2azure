@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awr2azure"
+version = "0.1.0"
+description = "Turn an Oracle AWR report (or a live v$ snapshot) into an Azure Database for PostgreSQL size and a monthly cost, with every step of the math shown."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sharath Chandra Kampili" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["oracle", "awr", "azure", "postgresql", "migration", "sizing", "cost"]
+
+[project.scripts]
+awr2azure = "awr2azure.cli:main"
+
+[project.optional-dependencies]
+oracle = ["oracledb>=2.0"]
+dev = ["pytest>=8", "ruff>=0.5", "oracledb>=2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+awr2azure = ["data/*.json"]
+
+[tool.pytest.ini_options]
+markers = ["db: needs a real PostgreSQL (PGHOST etc.)"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
